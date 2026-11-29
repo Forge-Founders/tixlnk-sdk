@@ -24,6 +24,7 @@ testa o mínimo e a última estável.
 | Java | bytecode 17; JDK 17 para compilar | Igual ao template atual do Flutter. |
 | iOS deployment target | iOS 12.0 | `UserDefaults(suiteName:)` e `URLSession` existem bem antes; 12.0 é o mínimo do Flutter 3.24. O app pode (e costuma) usar um alvo maior. |
 | Swift | 5.0 | Igual ao template de plugin do Flutter. |
+| iOS nativo | CocoaPods e Swift Package Manager | O plugin publica `ios/txlnk_adtech_sdk.podspec` e `ios/txlnk_adtech_sdk/Package.swift`. No Flutter 3.44 ou mais novo o iOS usa o pacote Swift, que depende do `FlutterFramework` gerado pelo Flutter ao lado do plugin. Do Flutter 3.24 ao 3.43 o iOS continua no CocoaPods. |
 
 ### Biblioteca Kotlin Multiplatform (`core-kmp`)
 
@@ -75,7 +76,7 @@ dependencies:
     git:
       url: https://github.com/Forge-Founders/tixlnk-sdk.git
       path: flutter-plugin
-      ref: v0.3.0 # fixe sempre uma tag publicada
+      ref: v0.3.1 # fixe sempre uma tag publicada
 ```
 
 Se estiver em desenvolvimento local:
@@ -354,3 +355,34 @@ O `AdTechClient` no módulo `core-kmp` expõe:
 - iOS (App Clip): `client.setAppGroupMatchTokenStore(IosAppGroup.matchTokenStore())` no app e no clip. Lê `TixlnkAppGroup` do Info.plist e usa `NSUserDefaults(suiteName:)` na chave `tixlnk.pending_match_token`: o token definido é gravado ali, e o primeiro `matchDevice` sem token em memória lê e apaga o pendente, uma vez. Compila para iOS a partir do Linux; não foi rodado num simulador nem num iPhone.
 
 Com KDoc em todos os métodos públicos para DX em IDE e geração de docs.
+
+### Verificação da API pública
+
+A API pública da `core-kmp` fica registrada em dois arquivos versionados:
+
+- `core-kmp/api/android/core-kmp.api`: assinaturas JVM do alvo Android.
+- `core-kmp/api/core-kmp.klib.api`: ABI das klibs iOS (`iosArm64`,
+  `iosSimulatorArm64`, `iosX64`).
+
+A verificação usa a validação de ABI embutida no Kotlin Gradle Plugin
+(`abiValidation()` em `core-kmp/build.gradle.kts`). O CI e o
+`scripts/release.sh` rodam:
+
+```bash
+mise x -- gradle -p core-kmp checkKotlinAbi
+```
+
+A tarefa também roda com `gradle -p core-kmp check`. Ela falha se uma assinatura
+pública mudar, sumir ou aparecer sem o arquivo ser atualizado, e mostra o diff.
+
+Para mudar a API de propósito:
+
+1. Faça a mudança no código.
+2. Rode `mise x -- gradle -p core-kmp updateKotlinAbi`.
+3. Revise o diff de `core-kmp/api/`. Linha removida ou alterada quebra quem já
+   usa o SDK: pede versão nova conforme o semver e nota no release.
+4. Faça commit dos arquivos de `core-kmp/api/` junto com a mudança.
+
+O alvo Android exige o Android SDK (`ANDROID_HOME` ou `local.properties`). As
+klibs iOS compilam no Linux, então o arquivo `.klib.api` é gerado e conferido
+no Linux também.

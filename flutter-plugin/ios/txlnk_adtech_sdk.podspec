@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'txlnk_adtech_sdk'
-  s.version          = '0.3.0'
+  s.version          = '0.3.1'
   s.summary          = 'Tixlnk AdTech attribution SDK Flutter plugin.'
   s.description      = <<-DESC
 Flutter plugin wrapper for the Tixlnk AdTech attribution SDK (KMP core).
@@ -9,7 +9,7 @@ Flutter plugin wrapper for the Tixlnk AdTech attribution SDK (KMP core).
   s.license          = { :type => 'Apache-2.0', :file => '../LICENSE' }
   s.author           = { 'Tixlnk' => 'dev@txlnk.com' }
   s.source           = { :path => '.' }
-  s.source_files     = 'Classes/**/*'
+  s.source_files     = 'txlnk_adtech_sdk/Sources/txlnk_adtech_sdk/**/*.swift'
   s.dependency 'Flutter'
   s.platform = :ios, '12.0'
 
@@ -20,5 +20,5 @@ Flutter plugin wrapper for the Tixlnk AdTech attribution SDK (KMP core).
   s.static_framework = true
 
   # Privacy Manifest (required for App Store submissions using reason-required APIs).
-  s.resource_bundles = { 'txlnk_adtech_sdk_privacy' => ['PrivacyInfo.xcprivacy'] }
+  s.resource_bundles = { 'txlnk_adtech_sdk_privacy' => ['txlnk_adtech_sdk/Sources/txlnk_adtech_sdk/PrivacyInfo.xcprivacy'] }
 end

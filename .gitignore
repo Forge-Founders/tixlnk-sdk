@@ -27,6 +27,8 @@ local.properties
 **/Pods/
 **/.symlinks/
 **/Flutter/ephemeral/
+**/.build/
+**/.swiftpm/
 
 # Logs
 *.log

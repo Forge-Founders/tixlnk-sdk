@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1
+
+- iOS supports Swift Package Manager and CocoaPods. Flutter 3.44 and later
+  build the plugin from `ios/txlnk_adtech_sdk/Package.swift`. Flutter 3.24
+  through 3.43 keep using the podspec.
+- Native sources moved to `ios/txlnk_adtech_sdk/Sources/txlnk_adtech_sdk/`.
+  No Dart API change.
+
 ## 0.3.0
 
 - Wider compatibility: the plugin no longer requires a specific Flutter,

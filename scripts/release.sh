@@ -24,7 +24,7 @@ fi
 
 echo "==> Running validation matrix"
 mise x -- gradle -p core-kmp allTests
-mise x -- gradle -p core-kmp apiCheck
+mise x -- gradle -p core-kmp checkKotlinAbi
 mise x -- gradle :core-kmp-example-android:assembleDebug
 (
   cd flutter-plugin

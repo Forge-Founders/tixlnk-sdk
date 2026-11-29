@@ -2,7 +2,6 @@ plugins {
     kotlin("multiplatform") version "2.4.21"
     kotlin("plugin.serialization") version "2.4.21"
     id("com.android.kotlin.multiplatform.library") version "9.5.2"
-    id("org.jetbrains.kotlinx.binary-compatibility-validator") version "0.18.2"
 }
 
 // Built with the current Kotlin, but published for older consumers: with
@@ -11,6 +10,15 @@ plugins {
 // iOS (Kotlin/Native) consumers with Kotlin 2.3 or newer. Raise this only when
 // the code needs a newer language feature or stdlib API, and update the README.
 kotlin {
+    // Public API check, built into the Kotlin Gradle plugin (it replaces the
+    // binary-compatibility-validator plugin, which is in maintenance mode and
+    // does not see the com.android.kotlin.multiplatform.library target).
+    // Reference dumps: api/android/core-kmp.api (Android/JVM) and
+    // api/core-kmp.klib.api (iOS klibs). `checkKotlinAbi` compares, and runs
+    // with `check`; `updateKotlinAbi` rewrites the dumps for an intended change.
+    @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
+    abiValidation()
+
     compilerOptions {
         freeCompilerArgs.add("-Xexpect-actual-classes")
         languageVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_3)

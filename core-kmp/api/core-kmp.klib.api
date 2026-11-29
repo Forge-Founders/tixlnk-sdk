@@ -1,0 +1,107 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <adtech-sdk:core-kmp>
+final class com.txlnk.sdk.core/AdTechClient { // com.txlnk.sdk.core/AdTechClient|null[0]
+    constructor <init>(io.ktor.client/HttpClient = ..., com.russhwolf.settings/Settings, kotlin/Function1<kotlin/String, kotlin/Unit> = ...) // com.txlnk.sdk.core/AdTechClient.<init>|<init>(io.ktor.client.HttpClient;com.russhwolf.settings.Settings;kotlin.Function1<kotlin.String,kotlin.Unit>){}[0]
+
+    final fun getStoredAttributionDataJson(): kotlin/String? // com.txlnk.sdk.core/AdTechClient.getStoredAttributionDataJson|getStoredAttributionDataJson(){}[0]
+    final fun getStoredClickId(): kotlin/String? // com.txlnk.sdk.core/AdTechClient.getStoredClickId|getStoredClickId(){}[0]
+    final fun getStoredDeepLink(): kotlin/String? // com.txlnk.sdk.core/AdTechClient.getStoredDeepLink|getStoredDeepLink(){}[0]
+    final fun init(kotlin/String, kotlin/String, kotlin/String? = ..., kotlin/String? = ...) // com.txlnk.sdk.core/AdTechClient.init|init(kotlin.String;kotlin.String;kotlin.String?;kotlin.String?){}[0]
+    final fun setAppGroupMatchTokenStore(com.txlnk.sdk.core/AppGroupMatchTokenStore?) // com.txlnk.sdk.core/AdTechClient.setAppGroupMatchTokenStore|setAppGroupMatchTokenStore(com.txlnk.sdk.core.AppGroupMatchTokenStore?){}[0]
+    final fun setDeferredLinkToken(kotlin/String) // com.txlnk.sdk.core/AdTechClient.setDeferredLinkToken|setDeferredLinkToken(kotlin.String){}[0]
+    final suspend fun matchDevice(): com.txlnk.sdk.core/MatchDeviceResult // com.txlnk.sdk.core/AdTechClient.matchDevice|matchDevice(){}[0]
+    final suspend fun setDeferredLinkUrl(kotlin/String) // com.txlnk.sdk.core/AdTechClient.setDeferredLinkUrl|setDeferredLinkUrl(kotlin.String){}[0]
+    final suspend fun track(com.txlnk.sdk.core/AdTechEvent) // com.txlnk.sdk.core/AdTechClient.track|track(com.txlnk.sdk.core.AdTechEvent){}[0]
+}
+
+final class com.txlnk.sdk.core/AdTechEvent { // com.txlnk.sdk.core/AdTechEvent|null[0]
+    constructor <init>(kotlin/String, kotlin/Long = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ..., kotlin/String? = ..., kotlin/Long? = ..., kotlin/String? = ...) // com.txlnk.sdk.core/AdTechEvent.<init>|<init>(kotlin.String;kotlin.Long;kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.String?;kotlin.Long?;kotlin.String?){}[0]
+
+    final val currency // com.txlnk.sdk.core/AdTechEvent.currency|{}currency[0]
+        final fun <get-currency>(): kotlin/String? // com.txlnk.sdk.core/AdTechEvent.currency.<get-currency>|<get-currency>(){}[0]
+    final val eventId // com.txlnk.sdk.core/AdTechEvent.eventId|{}eventId[0]
+        final fun <get-eventId>(): kotlin/String? // com.txlnk.sdk.core/AdTechEvent.eventId.<get-eventId>|<get-eventId>(){}[0]
+    final val name // com.txlnk.sdk.core/AdTechEvent.name|{}name[0]
+        final fun <get-name>(): kotlin/String // com.txlnk.sdk.core/AdTechEvent.name.<get-name>|<get-name>(){}[0]
+    final val properties // com.txlnk.sdk.core/AdTechEvent.properties|{}properties[0]
+        final fun <get-properties>(): kotlin.collections/Map<kotlin/String, kotlin/String> // com.txlnk.sdk.core/AdTechEvent.properties.<get-properties>|<get-properties>(){}[0]
+    final val timestamp // com.txlnk.sdk.core/AdTechEvent.timestamp|{}timestamp[0]
+        final fun <get-timestamp>(): kotlin/Long // com.txlnk.sdk.core/AdTechEvent.timestamp.<get-timestamp>|<get-timestamp>(){}[0]
+    final val valueCents // com.txlnk.sdk.core/AdTechEvent.valueCents|{}valueCents[0]
+        final fun <get-valueCents>(): kotlin/Long? // com.txlnk.sdk.core/AdTechEvent.valueCents.<get-valueCents>|<get-valueCents>(){}[0]
+
+    final fun component1(): kotlin/String // com.txlnk.sdk.core/AdTechEvent.component1|component1(){}[0]
+    final fun component2(): kotlin/Long // com.txlnk.sdk.core/AdTechEvent.component2|component2(){}[0]
+    final fun component3(): kotlin.collections/Map<kotlin/String, kotlin/String> // com.txlnk.sdk.core/AdTechEvent.component3|component3(){}[0]
+    final fun component4(): kotlin/String? // com.txlnk.sdk.core/AdTechEvent.component4|component4(){}[0]
+    final fun component5(): kotlin/Long? // com.txlnk.sdk.core/AdTechEvent.component5|component5(){}[0]
+    final fun component6(): kotlin/String? // com.txlnk.sdk.core/AdTechEvent.component6|component6(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/Long = ..., kotlin.collections/Map<kotlin/String, kotlin/String> = ..., kotlin/String? = ..., kotlin/Long? = ..., kotlin/String? = ...): com.txlnk.sdk.core/AdTechEvent // com.txlnk.sdk.core/AdTechEvent.copy|copy(kotlin.String;kotlin.Long;kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.String?;kotlin.Long?;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.txlnk.sdk.core/AdTechEvent.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.txlnk.sdk.core/AdTechEvent.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.txlnk.sdk.core/AdTechEvent.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<com.txlnk.sdk.core/AdTechEvent> { // com.txlnk.sdk.core/AdTechEvent.$serializer|null[0]
+        final val descriptor // com.txlnk.sdk.core/AdTechEvent.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // com.txlnk.sdk.core/AdTechEvent.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // com.txlnk.sdk.core/AdTechEvent.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): com.txlnk.sdk.core/AdTechEvent // com.txlnk.sdk.core/AdTechEvent.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, com.txlnk.sdk.core/AdTechEvent) // com.txlnk.sdk.core/AdTechEvent.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;com.txlnk.sdk.core.AdTechEvent){}[0]
+    }
+
+    final object Companion { // com.txlnk.sdk.core/AdTechEvent.Companion|null[0]
+        final val $childSerializers // com.txlnk.sdk.core/AdTechEvent.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<com.txlnk.sdk.core/AdTechEvent> // com.txlnk.sdk.core/AdTechEvent.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.txlnk.sdk.core/AppGroupMatchTokenStore { // com.txlnk.sdk.core/AppGroupMatchTokenStore|null[0]
+    constructor <init>(com.russhwolf.settings/Settings) // com.txlnk.sdk.core/AppGroupMatchTokenStore.<init>|<init>(com.russhwolf.settings.Settings){}[0]
+
+    final fun consume(): kotlin/String? // com.txlnk.sdk.core/AppGroupMatchTokenStore.consume|consume(){}[0]
+    final fun save(kotlin/String) // com.txlnk.sdk.core/AppGroupMatchTokenStore.save|save(kotlin.String){}[0]
+
+    final object Companion { // com.txlnk.sdk.core/AppGroupMatchTokenStore.Companion|null[0]
+        final const val INFO_PLIST_KEY // com.txlnk.sdk.core/AppGroupMatchTokenStore.Companion.INFO_PLIST_KEY|{}INFO_PLIST_KEY[0]
+            final fun <get-INFO_PLIST_KEY>(): kotlin/String // com.txlnk.sdk.core/AppGroupMatchTokenStore.Companion.INFO_PLIST_KEY.<get-INFO_PLIST_KEY>|<get-INFO_PLIST_KEY>(){}[0]
+        final const val PENDING_MATCH_TOKEN_KEY // com.txlnk.sdk.core/AppGroupMatchTokenStore.Companion.PENDING_MATCH_TOKEN_KEY|{}PENDING_MATCH_TOKEN_KEY[0]
+            final fun <get-PENDING_MATCH_TOKEN_KEY>(): kotlin/String // com.txlnk.sdk.core/AppGroupMatchTokenStore.Companion.PENDING_MATCH_TOKEN_KEY.<get-PENDING_MATCH_TOKEN_KEY>|<get-PENDING_MATCH_TOKEN_KEY>(){}[0]
+    }
+}
+
+final class com.txlnk.sdk.core/MatchDeviceResult { // com.txlnk.sdk.core/MatchDeviceResult|null[0]
+    constructor <init>(kotlin/String?, kotlin/String? = ..., kotlinx.serialization.json/JsonElement?, kotlin/Boolean, kotlin/Boolean) // com.txlnk.sdk.core/MatchDeviceResult.<init>|<init>(kotlin.String?;kotlin.String?;kotlinx.serialization.json.JsonElement?;kotlin.Boolean;kotlin.Boolean){}[0]
+
+    final val attributionData // com.txlnk.sdk.core/MatchDeviceResult.attributionData|{}attributionData[0]
+        final fun <get-attributionData>(): kotlinx.serialization.json/JsonElement? // com.txlnk.sdk.core/MatchDeviceResult.attributionData.<get-attributionData>|<get-attributionData>(){}[0]
+    final val clickId // com.txlnk.sdk.core/MatchDeviceResult.clickId|{}clickId[0]
+        final fun <get-clickId>(): kotlin/String? // com.txlnk.sdk.core/MatchDeviceResult.clickId.<get-clickId>|<get-clickId>(){}[0]
+    final val deepLink // com.txlnk.sdk.core/MatchDeviceResult.deepLink|{}deepLink[0]
+        final fun <get-deepLink>(): kotlin/String? // com.txlnk.sdk.core/MatchDeviceResult.deepLink.<get-deepLink>|<get-deepLink>(){}[0]
+    final val isOrganic // com.txlnk.sdk.core/MatchDeviceResult.isOrganic|{}isOrganic[0]
+        final fun <get-isOrganic>(): kotlin/Boolean // com.txlnk.sdk.core/MatchDeviceResult.isOrganic.<get-isOrganic>|<get-isOrganic>(){}[0]
+    final val wasFreshMatch // com.txlnk.sdk.core/MatchDeviceResult.wasFreshMatch|{}wasFreshMatch[0]
+        final fun <get-wasFreshMatch>(): kotlin/Boolean // com.txlnk.sdk.core/MatchDeviceResult.wasFreshMatch.<get-wasFreshMatch>|<get-wasFreshMatch>(){}[0]
+
+    final fun component1(): kotlin/String? // com.txlnk.sdk.core/MatchDeviceResult.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // com.txlnk.sdk.core/MatchDeviceResult.component2|component2(){}[0]
+    final fun component3(): kotlinx.serialization.json/JsonElement? // com.txlnk.sdk.core/MatchDeviceResult.component3|component3(){}[0]
+    final fun component4(): kotlin/Boolean // com.txlnk.sdk.core/MatchDeviceResult.component4|component4(){}[0]
+    final fun component5(): kotlin/Boolean // com.txlnk.sdk.core/MatchDeviceResult.component5|component5(){}[0]
+    final fun copy(kotlin/String? = ..., kotlin/String? = ..., kotlinx.serialization.json/JsonElement? = ..., kotlin/Boolean = ..., kotlin/Boolean = ...): com.txlnk.sdk.core/MatchDeviceResult // com.txlnk.sdk.core/MatchDeviceResult.copy|copy(kotlin.String?;kotlin.String?;kotlinx.serialization.json.JsonElement?;kotlin.Boolean;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.txlnk.sdk.core/MatchDeviceResult.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.txlnk.sdk.core/MatchDeviceResult.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.txlnk.sdk.core/MatchDeviceResult.toString|toString(){}[0]
+}
+
+final object com.txlnk.sdk.core/IosAppGroup { // com.txlnk.sdk.core/IosAppGroup|null[0]
+    final fun matchTokenStore(platform.Foundation/NSBundle = ...): com.txlnk.sdk.core/AppGroupMatchTokenStore? // com.txlnk.sdk.core/IosAppGroup.matchTokenStore|matchTokenStore(platform.Foundation.NSBundle){}[0]
+}

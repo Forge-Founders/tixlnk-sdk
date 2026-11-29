@@ -46,7 +46,7 @@ jobs:
           mise install
       - name: Verify public API stability
         run: |
-          mise x -- gradle -p core-kmp apiCheck
+          mise x -- gradle -p core-kmp checkKotlinAbi
 
   android-example-build:
     runs-on: ubuntu-latest
